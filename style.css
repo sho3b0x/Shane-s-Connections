@@ -1,0 +1,97 @@
+/* Shane’s Connections: styles
+   Sections: theme colors, page layout, home screen, puzzle screen, finish screen, animations */
+
+*{box-sizing:border-box}
+
+/* ---------- Theme colors (light by default; dark follows the device or the toggle) ---------- */
+:root{--bg:#fff;--fg:#121212;--tile:#efefe6;--sel:#5a594e;--selfg:#fff;--line:#dcdcdc;--Y:#f9df6d;--G:#a0c35a;--B:#b0c4ef;--P:#ba81c5;--empty:#dcdcd0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121212;--fg:#f2f2f2;--tile:#3a3a37;--sel:#e6e6dc;--selfg:#121212;--line:#3a3a3a;--empty:#4a4a46;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121212;--fg:#f2f2f2;--tile:#3a3a37;--sel:#e6e6dc;--selfg:#121212;--line:#3a3a3a;--empty:#4a4a46;color-scheme:dark}
+.Y{background:var(--Y)!important}.G{background:var(--G)!important}.B{background:var(--B)!important}.P{background:var(--P)!important}
+
+/* ---------- Page layout ---------- */
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.4 "nyt-franklin","Helvetica Neue",Arial,sans-serif;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
+.logo{all:unset;cursor:pointer;white-space:nowrap;font:900 clamp(17px,5vw,28px)/1 Georgia,"Times New Roman",serif;letter-spacing:-1px}
+.hr{display:flex;gap:8px;align-items:center}
+main{max-width:620px;margin:0 auto;padding:28px 16px 56px;text-align:center}
+body>main{flex:1 0 auto;width:100%}
+main.wide{max-width:none;padding-left:min(72px,8vw);padding-right:min(72px,8vw)}
+.tm{flex:none;text-align:center;font-size:12px;line-height:1.4;opacity:.6;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px))}
+
+/* ---------- Text and buttons ---------- */
+h1{font:900 clamp(30px,9vw,46px)/1.1 Georgia,"Times New Roman",serif;margin:0;letter-spacing:-1px}
+h2{font:900 44px/1.1 Georgia,"Times New Roman",serif;margin:0 0 8px}
+h3{font-size:15px;font-weight:700;margin:30px 0 14px}
+.sub{margin:0 0 22px;font-size:19px}
+.btn{font:500 16px/1 "nyt-franklin","Helvetica Neue",Arial,sans-serif;color:var(--fg);background:var(--bg);border:1px solid var(--fg);border-radius:999px;padding:15px 22px;cursor:pointer}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.go{background:var(--fg);color:var(--bg)}
+#lv{padding:9px 15px;font-size:14px}
+#tg{width:38px;height:38px;padding:0;font-size:18px;display:grid;place-items:center}
+
+/* ---------- Home screen ---------- */
+.ttl{display:flex;align-items:center;justify-content:center;gap:12px;margin:8px 0 12px}
+.wave{width:clamp(60px,17vw,92px);height:auto;display:block}
+.cards{display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));grid-auto-rows:176px;gap:10px}
+.cell{position:relative;display:flex;flex-direction:column;gap:6px;transition:transform .18s ease}
+.cell .card{flex:1}
+.card{border:0;border-radius:8px;background:var(--tile);color:var(--fg);padding:16px 12px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;font:inherit;cursor:pointer;transition:box-shadow .18s ease}
+.card:active{transform:scale(.97)}
+.card .lbl{font-size:13px;font-weight:700}
+.num{font:900 44px/1 Georgia,"Times New Roman",serif}
+.pips{display:flex;gap:4px}
+.pips i{width:16px;height:16px;border-radius:3px;background:var(--empty)}
+.st{font-size:14px;font-weight:600}
+.tl{font-size:12px;opacity:.75}
+.soon{border:2px dashed var(--line);background:none;opacity:.6;cursor:default}
+.rep{position:absolute;top:6px;left:6px;width:34px;height:34px;padding:4px;display:grid;place-items:center;background:none;border:0;border-radius:50%;color:var(--fg);cursor:pointer}
+.rep svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s}
+.rep:hover svg{transform:rotate(180deg)}
+@media(hover:hover){.cell:hover{transform:translateY(-5px)}.cell:hover .card{box-shadow:0 8px 16px rgba(0,0,0,.16)}}
+.problems{max-width:620px;margin:0 auto 24px;padding:12px 16px;border:2px solid #c0392b;border-radius:8px;text-align:left;font-size:14px}
+.problems ul{margin:6px 0 0;padding-left:20px}
+
+/* ---------- Puzzle screen ---------- */
+.board{display:flex;flex-direction:column;gap:8px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tile{height:clamp(62px,18vw,80px);border:0;border-radius:6px;background:var(--tile);color:var(--fg);font:700 clamp(12px,3.8vw,19px)/1.08 "nyt-franklin","Helvetica Neue",Arial,sans-serif;text-transform:uppercase;padding:0 2px;cursor:pointer;user-select:none;overflow-wrap:normal}
+.tile.on{background:var(--sel);color:var(--selfg)}
+.tile.shake{animation:shake .4s}
+.solved{min-height:clamp(62px,18vw,80px);border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#121212;padding:6px 8px;text-align:center;line-height:1.2;gap:2px}
+.solved.new{animation:pop .4s}
+.solved b{text-transform:uppercase;font-weight:700;font-size:clamp(15px,4.2vw,20px);text-wrap:balance}
+.solved span{text-transform:uppercase;font-weight:400;font-size:clamp(14px,3.8vw,18px)}
+.mist{margin:24px 0 14px;display:flex;justify-content:center;align-items:center;gap:8px}
+.mist i{width:16px;height:16px;border-radius:50%;background:var(--sel)}
+.ctl{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:24px}
+.mist+.ctl{margin-top:0}
+.toast{position:fixed;top:calc(env(safe-area-inset-top,0px) + 72px);left:50%;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:12px 18px;border-radius:6px;font-weight:700;z-index:30;animation:fade .2s}
+@media(max-width:480px){main:not(.wide){padding-left:12px;padding-right:12px}.board,.grid{gap:6px}}
+
+/* ---------- Finish screen ---------- */
+#modal{display:none;position:fixed;inset:0;z-index:20;background:var(--bg);overflow:auto;padding:calc(env(safe-area-inset-top,0px) + 24px) 16px 0;text-align:center}
+#modal.open{display:flex;flex-direction:column}
+.mx{max-width:420px;margin:0 auto;flex:1 0 auto;width:100%}
+.x{all:unset;cursor:pointer;font-weight:700;display:block;text-align:right;margin-bottom:18px}
+.hero{width:min(150px,17vh);height:auto;display:block;margin:0 auto 10px;animation:pop .5s}
+.wave,.hero{-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.isdark .wave,.isdark .hero{filter:drop-shadow(0 0 1.5px rgba(255,255,255,.45))}
+.mini{display:flex;flex-direction:column;gap:2px;width:max-content;margin:16px auto}
+.mini div{display:flex;gap:2px}
+.mini i{width:34px;height:24px;border-radius:2px;display:block}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:340px;margin:16px auto 0}
+.acts .wide{grid-column:1/-1}
+.acts .btn{padding:14px 10px}
+
+/* ---------- Animations ---------- */
+@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+@keyframes fade{from{opacity:0}}
+@keyframes spin{0%{transform:rotate(-200deg) scale(.4)}70%{transform:rotate(14deg) scale(1.15)}100%{transform:none}}
+#tg.spin{animation:spin .65s cubic-bezier(.2,.8,.3,1)}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+.fadeT,.fadeT *{transition:background-color .45s ease,color .45s ease,border-color .45s ease!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
